@@ -1,0 +1,14 @@
+{
+    "hud.spyglass_rewind.replay": "Повтор −%s с",
+    "text.spyglass_rewind.title": "Spyglass Rewind",
+    "text.spyglass_rewind.group.general": "Общие",
+    "text.spyglass_rewind.option.quality": "Качество записи",
+    "text.spyglass_rewind.option.recordingSeconds": "Длительность записи (с)",
+    "text.spyglass_rewind.option.recordingSeconds.tooltip": "0 использует длительность пресета. Обычное качество — 4 секунды, низкое — 2 секунды.",
+    "text.spyglass_rewind.option.rewindControl": "Управление перемоткой",
+    "text.spyglass_rewind.option.showReplayTime": "Показывать время повтора",
+    "text.spyglass_rewind.enum.Quality.NORMAL": "Обычное",
+    "text.spyglass_rewind.enum.Quality.LOW": "Низкое",
+    "text.spyglass_rewind.enum.RewindControl.WHEEL": "Колесо мыши",
+    "text.spyglass_rewind.enum.RewindControl.SHIFT_WHEEL": "Shift + колесо мыши"
+}

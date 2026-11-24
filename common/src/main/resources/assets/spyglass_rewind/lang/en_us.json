@@ -1,0 +1,14 @@
+{
+    "hud.spyglass_rewind.replay": "Replay −%s s",
+    "text.spyglass_rewind.title": "Spyglass Rewind",
+    "text.spyglass_rewind.group.general": "General",
+    "text.spyglass_rewind.option.quality": "Recording quality",
+    "text.spyglass_rewind.option.recordingSeconds": "Recording duration (seconds)",
+    "text.spyglass_rewind.option.recordingSeconds.tooltip": "0 uses the quality preset's duration: 4 seconds for Normal or 2 seconds for Low.",
+    "text.spyglass_rewind.option.rewindControl": "Rewind controls",
+    "text.spyglass_rewind.option.showReplayTime": "Show replay time",
+    "text.spyglass_rewind.enum.Quality.NORMAL": "Normal",
+    "text.spyglass_rewind.enum.Quality.LOW": "Low",
+    "text.spyglass_rewind.enum.RewindControl.WHEEL": "Scroll wheel",
+    "text.spyglass_rewind.enum.RewindControl.SHIFT_WHEEL": "Shift + scroll wheel"
+}
