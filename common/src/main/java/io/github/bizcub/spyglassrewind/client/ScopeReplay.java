@@ -150,10 +150,10 @@ public final class ScopeReplay {
     private record ScopeRect(int left, int top, int right, int bottom) {
         ScopeBlit.Bounds toBounds(int width, int height, int guiScale) {
             return new ScopeBlit.Bounds(
-                    Mth.clamp(left * (float) guiScale / width, 0, 1),
-                    1 - Mth.clamp(bottom * (float) guiScale / height, 0, 1),
-                    Mth.clamp(right * (float) guiScale / width, 0, 1),
-                    1 - Mth.clamp(top * (float) guiScale / height, 0, 1));
+                    Math.clamp(left * (float) guiScale / width, 0, 1),
+                    1 - Math.clamp(bottom * (float) guiScale / height, 0, 1),
+                    Math.clamp(right * (float) guiScale / width, 0, 1),
+                    1 - Math.clamp(top * (float) guiScale / height, 0, 1));
         }
     }
 }

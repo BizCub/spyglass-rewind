@@ -1,8 +1,8 @@
 package io.github.bizcub.spyglassrewind.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
@@ -10,11 +10,11 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import io.github.bizcub.spyglassrewind.SpyglassRewind;
 import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.system.MemoryStack;
 
@@ -29,13 +29,13 @@ final class ScopeBlit {
             .withFragmentShader("core/blit_screen")
             .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)
             .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX)
-            .withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, 15))
+            .withColorTargetState(ColorTargetState.DEFAULT)
             .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
             .withCull(false)
             .build();
 
     static boolean draw(GpuTextureView source, GpuTextureView target, Bounds scope, boolean capture) {
-        CompiledRenderPipeline pipeline = RenderSystem.getCompiledPipelineNullable(PIPELINE);
+        CompiledRenderPipeline pipeline = RenderSystem.getCompiledPipelineNullable(PIPELINE, RenderPassLayouts.COLOR_ONLY.subpass(0));
         if (pipeline == null) {
             return false;
         }
@@ -54,7 +54,7 @@ final class ScopeBlit {
             GpuBufferSlice vertexBuffer = encoder.transientMemory()
                     .uploadGpu(vertices.flip(), Float.BYTES, GpuBuffer.USAGE_VERTEX);
 
-            try (RenderPass pass = encoder.createRenderPass(() -> "Spyglass Rewind", target, Optional.empty())) {
+            try (RenderPass pass = encoder.createRenderPass(() -> "Spyglass Rewind", RenderPassLayouts.COLOR_ONLY, target, Optional.empty())) {
                 pass.setPipeline(pipeline);
                 pass.setVertexBuffer(0, vertexBuffer);
                 pass.setUniform("InSampler", source, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
