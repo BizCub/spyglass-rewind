@@ -1,4 +1,4 @@
-package io.github.bizcub.spyglassrewind.platform;
+package io.github.bizcub.spyglassrewind.forge;
 
 import io.github.bizcub.spyglassrewind.SpyglassRewind;
 import io.github.bizcub.spyglassrewind.config.ConfigHelper;

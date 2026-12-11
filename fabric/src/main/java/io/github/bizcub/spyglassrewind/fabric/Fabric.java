@@ -1,4 +1,4 @@
-package io.github.bizcub.spyglassrewind.platform;
+package io.github.bizcub.spyglassrewind.fabric;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
